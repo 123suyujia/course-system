@@ -1,0 +1,17 @@
+# 构建产物
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# 本地私有配置（含数据库密码，禁止提交）
+setenv.sh
+
+# 系统与日志
+.DS_Store
+*.log

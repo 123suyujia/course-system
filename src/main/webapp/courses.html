@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>选课系统 - 可选课程</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-courses">
+<main class="course-panel">
+    <header class="panel-header">
+        <h1>可选课程</h1>
+        <p class="panel-subtitle">仅显示当前仍有剩余名额的课程</p>
+    </header>
+
+    <p id="course-status" class="status-text" role="status"></p>
+    <p id="course-empty" class="empty-text" hidden>暂无可选课程</p>
+
+    <table class="course-table">
+        <thead>
+        <tr>
+            <th scope="col">课程编号</th>
+            <th scope="col">课程名称</th>
+            <th scope="col">教师姓名</th>
+            <th scope="col">学分</th>
+            <th scope="col">课程容量</th>
+            <th scope="col">剩余名额</th>
+        </tr>
+        </thead>
+        <tbody id="course-rows"></tbody>
+    </table>
+
+    <footer class="panel-footer">计算机科学与技术 · 实验教学</footer>
+</main>
+
+<script src="js/courses.js"></script>
+</body>
+</html>

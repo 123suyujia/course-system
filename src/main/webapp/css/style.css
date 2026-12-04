@@ -1,0 +1,188 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    color: #1f2933;
+    background: linear-gradient(160deg, #eef2f7 0%, #dfe7f1 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+}
+
+/* ---------- 登录页 ---------- */
+.login-card {
+    width: 100%;
+    max-width: 380px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 36px 32px 26px;
+    box-shadow: 0 12px 32px rgba(23, 44, 76, 0.12);
+}
+
+.login-title {
+    margin: 0 0 6px;
+    font-size: 22px;
+    text-align: center;
+}
+
+.login-subtitle {
+    margin: 0 0 26px;
+    font-size: 13px;
+    color: #6b7a8c;
+    text-align: center;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.field input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    font-size: 14px;
+    color: #1f2933;
+    background: #f8fafc;
+    border: 1px solid #d3dce6;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field input:focus {
+    border-color: #2f6fed;
+    box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.14);
+    background: #ffffff;
+}
+
+.primary-button {
+    width: 100%;
+    height: 44px;
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    background: #2f6fed;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.primary-button:hover {
+    background: #2459c9;
+}
+
+.primary-button:disabled {
+    background: #9db6ea;
+    cursor: not-allowed;
+}
+
+.error-text {
+    margin: 0 0 12px;
+    padding: 9px 12px;
+    font-size: 13px;
+    color: #b42318;
+    background: #fef3f2;
+    border: 1px solid #f9d1cd;
+    border-radius: 8px;
+}
+
+.login-footer {
+    margin: 24px 0 0;
+    font-size: 12px;
+    color: #9aa7b6;
+    text-align: center;
+}
+
+/* ---------- 课程页 ---------- */
+.course-panel {
+    width: 100%;
+    max-width: 860px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 32px 32px 24px;
+    box-shadow: 0 12px 32px rgba(23, 44, 76, 0.12);
+}
+
+.panel-header h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+}
+
+.panel-subtitle {
+    margin: 0 0 22px;
+    font-size: 13px;
+    color: #6b7a8c;
+}
+
+.status-text {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #b42318;
+}
+
+.empty-text {
+    margin: 0;
+    padding: 40px 0;
+    font-size: 14px;
+    color: #6b7a8c;
+    text-align: center;
+}
+
+.course-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.course-table th,
+.course-table td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.course-table th {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    background: #f6f9fc;
+    white-space: nowrap;
+}
+
+.course-table tbody tr:hover {
+    background: #f9fbfe;
+}
+
+.panel-footer {
+    margin: 22px 0 0;
+    font-size: 12px;
+    color: #9aa7b6;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .course-panel,
+    .login-card {
+        padding: 24px 20px;
+    }
+
+    .course-table th,
+    .course-table td {
+        padding: 10px 6px;
+        font-size: 13px;
+    }
+}
