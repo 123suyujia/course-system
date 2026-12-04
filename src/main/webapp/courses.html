@@ -34,7 +34,10 @@
             <h1>可选课程</h1>
             <p>仅显示当前仍有剩余名额的课程，数据实时来自教务数据库。</p>
         </div>
-        <p class="updated" id="updated" hidden></p>
+        <div class="hero-actions">
+            <p class="updated" id="updated" hidden></p>
+            <button class="btn-ghost" id="refresh-button" type="button">刷新</button>
+        </div>
     </section>
 
     <section class="stats" id="stats" hidden>
@@ -76,12 +79,22 @@
             <table class="course-table">
                 <thead>
                 <tr>
-                    <th scope="col">课程编号</th>
-                    <th scope="col">课程名称</th>
+                    <th scope="col" data-sort="courseId">
+                        <button type="button" class="sort">课程编号<i class="sort-ind" aria-hidden="true"></i></button>
+                    </th>
+                    <th scope="col" data-sort="courseName">
+                        <button type="button" class="sort">课程名称<i class="sort-ind" aria-hidden="true"></i></button>
+                    </th>
                     <th scope="col">教师姓名</th>
-                    <th scope="col" class="num">学分</th>
-                    <th scope="col" class="num">课程容量</th>
-                    <th scope="col">剩余名额</th>
+                    <th scope="col" class="num" data-sort="credits">
+                        <button type="button" class="sort">学分<i class="sort-ind" aria-hidden="true"></i></button>
+                    </th>
+                    <th scope="col" class="num" data-sort="capacity">
+                        <button type="button" class="sort">课程容量<i class="sort-ind" aria-hidden="true"></i></button>
+                    </th>
+                    <th scope="col" data-sort="remaining">
+                        <button type="button" class="sort">剩余名额<i class="sort-ind" aria-hidden="true"></i></button>
+                    </th>
                 </tr>
                 </thead>
                 <tbody id="course-rows"></tbody>

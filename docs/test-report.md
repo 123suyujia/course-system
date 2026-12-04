@@ -156,6 +156,8 @@ T02 用 2026002 / demo456 重复，返回李四，结论一致。
 | 全部课程余量为 0 | 200 `data=[]`，页面显示“暂无可选课程” |
 | `init.sql` 重复执行 | 数据量不变（2 学生 / 4 课程） |
 | 前端禁用项 | 无 localStorage/sessionStorage、无绝对地址、无 innerHTML、无 CDN |
+| 表头排序 / 刷新 | 纯前端排序与重新请求，接口返回顺序不变（仍为 courseId 升序） |
+| 安全响应头 | 200/400/401 均带 `X-Content-Type-Options: nosniff`、`X-Frame-Options: DENY`、`Referrer-Policy: no-referrer` |
 
 ## 5. 结论
 

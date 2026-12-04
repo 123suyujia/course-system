@@ -1,5 +1,6 @@
 /**
- * 课程页交互：加载可选课程、统计汇总、加载/空/错误状态与 401 引导。
+ * 课程页交互：加载可选课程、统计汇总、表头排序、刷新、
+ * 加载/空/错误状态与 401 引导。
  * 所有课程文本均通过 textContent 写入，不拼接 HTML。
  */
 (function () {
@@ -18,9 +19,13 @@
     var errorText = document.getElementById('error-text');
     var retryButton = document.getElementById('retry-button');
     var updatedEl = document.getElementById('updated');
+    var refreshButton = document.getElementById('refresh-button');
 
     var redirecting = false;
     var loading = false;
+    var lastCourses = [];
+    var sortKey = null;
+    var sortDir = 1;
 
     function resetView() {
         skeleton.hidden = false;
@@ -65,6 +70,52 @@
             window.location.replace('index.html');
         }, 1500);
     }
+
+    /* ---------------- 排序（纯前端展示，不改变接口数据） ---------------- */
+
+    function sortCourses(courses) {
+        if (!sortKey) {
+            return courses.slice();
+        }
+        return courses.slice().sort(function (a, b) {
+            var left = a[sortKey];
+            var right = b[sortKey];
+            if (typeof left === 'string') {
+                return left.localeCompare(right, 'zh-CN') * sortDir;
+            }
+            return (left - right) * sortDir;
+        });
+    }
+
+    function updateSortIndicators() {
+        Array.prototype.forEach.call(document.querySelectorAll('th[data-sort]'), function (th) {
+            if (th.dataset.sort === sortKey) {
+                th.setAttribute('aria-sort', sortDir > 0 ? 'ascending' : 'descending');
+            } else {
+                th.setAttribute('aria-sort', 'none');
+            }
+        });
+    }
+
+    function bindSorting() {
+        Array.prototype.forEach.call(document.querySelectorAll('th[data-sort] .sort'), function (button) {
+            button.addEventListener('click', function () {
+                var key = button.parentElement.dataset.sort;
+                if (sortKey === key) {
+                    sortDir = -sortDir;
+                } else {
+                    sortKey = key;
+                    sortDir = 1;
+                }
+                updateSortIndicators();
+                if (!loading && lastCourses.length) {
+                    render(lastCourses);
+                }
+            });
+        });
+    }
+
+    /* ---------------- 渲染 ---------------- */
 
     function cell(label, content, className) {
         var td = document.createElement('td');
@@ -139,8 +190,10 @@
     }
 
     function render(courses) {
+        var sorted = sortCourses(courses);
+
         tbody.replaceChildren();
-        courses.forEach(function (course) {
+        sorted.forEach(function (course) {
             var tr = document.createElement('tr');
             tr.appendChild(codeCell(course.courseId));
             tr.appendChild(nameCell(course.courseName));
@@ -169,11 +222,14 @@
         updatedEl.hidden = false;
     }
 
+    /* ---------------- 加载 ---------------- */
+
     async function loadCourses() {
         if (loading) {
             return;
         }
         loading = true;
+        refreshButton.disabled = true;
         resetView();
 
         try {
@@ -195,6 +251,7 @@
                 return;
             }
 
+            lastCourses = result.data;
             if (result.data.length === 0) {
                 showEmpty();
                 return;
@@ -205,9 +262,13 @@
             showError('网络异常，无法连接服务器。');
         } finally {
             loading = false;
+            refreshButton.disabled = false;
         }
     }
 
     retryButton.addEventListener('click', loadCourses);
+    refreshButton.addEventListener('click', loadCourses);
+    bindSorting();
+    updateSortIndicators();
     loadCourses();
 })();

@@ -40,7 +40,9 @@ course-system/
 │   └── js/login.js、courses.js
 ├── docs/
 │   ├── design.md           # 设计说明书（ER 图、时序图、接口、安全、并发）
+│   ├── compliance.md       # 合规对照矩阵（逐条要求 → 实现 → 证据）
 │   ├── test-report.md      # 验收测试报告（T01–T15 逐项结果）
+│   ├── demo.md             # 5 分钟演示 / 答辩脚本
 │   └── screenshots/        # 运行截图
 ├── view.zip                # 四层源码独立压缩包（提交用）
 ├── controller.zip
@@ -51,7 +53,9 @@ course-system/
 ## 3. 文档索引
 
 - [设计说明书](docs/design.md)：分层架构与依赖规则、数据模型与取舍、接口契约、登录/查询时序图、安全设计、并发与资源管理
+- [合规对照矩阵](docs/compliance.md)：指南每一条要求 → 实现位置 → 验证证据
 - [验收测试报告](docs/test-report.md)：T01–T15 逐项结果、边界与安全检查、干净环境构建记录
+- [演示脚本](docs/demo.md)：5 分钟演示 / 答辩用步骤与常见提问
 
 ## 4. 数据库初始化
 

@@ -825,6 +825,62 @@ input {
     }
 }
 
+
+/* 表头排序与工具栏 */
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+}
+
+.sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0;
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
+    background: none;
+    border: 0;
+}
+
+.sort:hover {
+    color: var(--primary-600);
+}
+
+th.num .sort {
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.sort-ind {
+    width: 0;
+    height: 0;
+    border-right: 4px solid transparent;
+    border-bottom: 6px solid currentColor;
+    border-left: 4px solid transparent;
+    opacity: 0.22;
+    transition: opacity 0.15s, transform 0.15s;
+}
+
+th[aria-sort="ascending"] .sort-ind {
+    opacity: 1;
+}
+
+th[aria-sort="descending"] .sort-ind {
+    opacity: 1;
+    transform: rotate(180deg);
+}
+
+@media (max-width: 720px) {
+    .hero-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
