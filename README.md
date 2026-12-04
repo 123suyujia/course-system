@@ -38,13 +38,22 @@ course-system/
 │   ├── courses.html        # 课程页
 │   ├── css/style.css
 │   └── js/login.js、courses.js
+├── docs/
+│   ├── design.md           # 设计说明书（ER 图、时序图、接口、安全、并发）
+│   ├── test-report.md      # 验收测试报告（T01–T15 逐项结果）
+│   └── screenshots/        # 运行截图
 ├── view.zip                # 四层源码独立压缩包（提交用）
 ├── controller.zip
 ├── service.zip
 └── dao.zip
 ```
 
-## 3. 数据库初始化
+## 3. 文档索引
+
+- [设计说明书](docs/design.md)：分层架构与依赖规则、数据模型与取舍、接口契约、登录/查询时序图、安全设计、并发与资源管理
+- [验收测试报告](docs/test-report.md)：T01–T15 逐项结果、边界与安全检查、干净环境构建记录
+
+## 4. 数据库初始化
 
 详细说明见 [`db/README.md`](db/README.md)，简要步骤：
 
@@ -73,7 +82,7 @@ mysql --default-character-set=utf8mb4 -ucourse_app -p course_system < db/init.sq
 
 最省事的方式是写入 `$CATALINA_HOME/bin/setenv.sh` 并 `chmod 700`（该文件**不提交仓库**）。
 
-## 4. 构建与部署
+## 5. 构建与部署
 
 ```sh
 mvn clean package
@@ -90,7 +99,7 @@ $CATALINA_HOME/bin/startup.sh
 
 浏览器访问 <http://localhost:8080/course-system/index.html>。
 
-## 5. 测试账号
+## 6. 测试账号
 
 | 学号 | 姓名 | 密码 |
 |---|---|---|
@@ -99,7 +108,7 @@ $CATALINA_HOME/bin/startup.sh
 
 课程统一数据：`CS001`~`CS004` 四门，其中 `CS003` 剩余名额为 0，因此可选课程为三门。
 
-## 6. API 简介
+## 7. API 简介
 
 所有响应：`Content-Type: application/json;charset=UTF-8`、`Cache-Control: no-store`，
 JSON 顶层固定包含 `code`、`message`、`data` 三个字段。
@@ -127,7 +136,7 @@ JSON 顶层固定包含 `code`、`message`、`data` 三个字段。
 
 登录成功建立新会话（旧会话先失效），会话最大不活动时间 1800 秒。
 
-## 7. 四层职责
+## 8. 四层职责
 
 | 层 | 主要内容 | 约束 |
 |---|---|---|
@@ -136,7 +145,7 @@ JSON 顶层固定包含 `code`、`message`、`data` 三个字段。
 | Service | `CourseService`：身份验证、可选课程筛选 | 不引用 Servlet/HTTP/Session，不直接查询数据库 |
 | DAO | `CourseDao`：自编 JDBC 连接、查询、结果映射、资源释放 | 不实现业务规则，仅查询；不含凭证 |
 
-## 8. 已完成的测试（T01–T15 全部通过）
+## 9. 已完成的测试（T01–T15 全部通过）
 
 | 编号 | 验证内容 | 结果 |
 |---|---|---|
@@ -154,19 +163,24 @@ JSON 顶层固定包含 `code`、`message`、`data` 三个字段。
 | T14 | 数据库改 `CS003.remaining=1` 后立即出现，恢复 0 后消失 | 通过 |
 | T15 | 数据库不可用时登录/课程接口均 500 `INTERNAL_ERROR`，恢复后正常 | 通过 |
 
-补充验证：中文以 UTF-8 正确落库（字节校验），前端仅通过 HTTP 访问业务。
+补充验证：中文以 UTF-8 正确落库（字节校验），前端仅通过 HTTP 访问业务。逐项证据见
+[验收测试报告](docs/test-report.md)。
 
-## 9. 运行截图
+## 10. 运行截图
 
 登录页面：
 
 ![登录页面](docs/screenshots/login.png)
 
-课程页面（登录后，仅显示有剩余名额的三门课程）：
+课程页面（登录后，仅显示有剩余名额的三门课程；含统计卡、余量进度条与教师头像）：
 
 ![课程页面](docs/screenshots/courses.png)
 
-## 10. 从四个分层 ZIP 重建项目
+窄屏（500px）下的卡片式布局：
+
+![窄屏布局](docs/screenshots/courses-mobile.png)
+
+## 11. 从四个分层 ZIP 重建项目
 
 四个 ZIP 只包含各自层的源码（`webapp/`、`controller/`、`service/`、`dao/`），
 按指南 12.2 的要求**不含**公共 `model/`、`pom.xml`、`db/`。因此重建时配合本仓库的
@@ -186,7 +200,7 @@ unzip ../course-system/dao.zip        -d src/main/java/edu/course
 mvn clean package      # 产出 target/course-system.war，可部署到 Tomcat 10.1.62
 ```
 
-## 11. 已知问题与说明
+## 12. 已知问题与说明
 
 - 明文密码仅用于教学简化，不能作为生产系统的密码存储方案。
 - 按指南要求未实现注册、注销、选课退课、管理员、验证码、分页、搜索、JWT 等功能。

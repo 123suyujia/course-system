@@ -46,6 +46,8 @@ public class CourseDao {
     public StudentAccount findStudentById(String studentId) {
         try (Connection connection = openConnection();
              PreparedStatement statement = connection.prepareStatement(SQL_FIND_STUDENT_BY_ID)) {
+            // 防止数据库异常时请求长时间挂起
+            statement.setQueryTimeout(5);
             statement.setString(1, studentId);
             try (ResultSet rs = statement.executeQuery()) {
                 if (!rs.next()) {
@@ -67,16 +69,18 @@ public class CourseDao {
     public List<Course> findAllCourses() {
         List<Course> courses = new ArrayList<>();
         try (Connection connection = openConnection();
-             PreparedStatement statement = connection.prepareStatement(SQL_FIND_ALL_COURSES);
-             ResultSet rs = statement.executeQuery()) {
-            while (rs.next()) {
-                courses.add(new Course(
-                        rs.getString("course_id"),
-                        rs.getString("course_name"),
-                        rs.getString("teacher_name"),
-                        rs.getInt("credits"),
-                        rs.getInt("capacity"),
-                        rs.getInt("remaining")));
+             PreparedStatement statement = connection.prepareStatement(SQL_FIND_ALL_COURSES)) {
+            statement.setQueryTimeout(5);
+            try (ResultSet rs = statement.executeQuery()) {
+                while (rs.next()) {
+                    courses.add(new Course(
+                            rs.getString("course_id"),
+                            rs.getString("course_name"),
+                            rs.getString("teacher_name"),
+                            rs.getInt("credits"),
+                            rs.getInt("capacity"),
+                            rs.getInt("remaining")));
+                }
             }
         } catch (SQLException e) {
             throw new IllegalStateException("查询课程列表失败", e);
